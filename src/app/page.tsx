@@ -1,65 +1,87 @@
-import Image from "next/image";
+import TeamMemberCard from "@/components/ui/team-member-card";
+import ScrollIndicator from "@/components/ui/scroll-indicator";
+import { LandingAccordionItem } from "@/components/ui/interactive-image-accordion";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="relative overflow-hidden">
+      {/* ── HERO SECTION ── */}
+      <section className="relative min-h-screen flex items-center px-8 py-16 bg-[#f9f9f2] overflow-hidden">
+        <LandingAccordionItem />
+        <ScrollIndicator />
+      </section>
+
+      {/* ── CONTENT AREA ── */}
+      <div className="max-w-5xl mx-auto px-6 pb-20 flex flex-col gap-8">
+
+        {/* ── THE WHY ── */}
+        <section
+          className="rounded-3xl p-8 shadow-sm relative overflow-hidden"
+          style={{ backgroundColor: "#ffffff" }}
+        >
+          <h2
+            className="text-2xl font-black mb-3 relative z-10"
+            style={{ color: "#1a1a1a", fontFamily: "var(--font-nunito)" }}
+          >
+            Why?
+          </h2>
+          <div
+            className="h-1 w-16 rounded-full mb-4"
+            style={{ backgroundColor: "#e8998d" }}
+          />
+          <p
+            className="text-base leading-relaxed relative z-10"
+            style={{ color: "#6b7280", fontFamily: "var(--font-nunito)" }}
+          >
+            Have you ever seen an AI generated video and thought to yourself, &ldquo;Wow, I&apos;m totally going to get scammed in the future.&rdquo; just because the video seems so real? It might scare you that we&apos;re already at that point, only 0.1% of people in the world can tell AI generated images compared to real ones now (iProov). It&apos;s no question that this technology will be used to harm and likely illegal activity, which is why I wanted to know where this liability falls exactly.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <p
+            className="text-base leading-relaxed relative z-10 mt-3"
+            style={{ color: "#6b7280", fontFamily: "var(--font-nunito)" }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            Feel free to test out if you can really tell AI from reality now:{" "}
+            <a
+              href="https://realitycheckk.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-2"
+              style={{ color: "#6b8cba" }}
+            >
+              realitycheckk.com
+            </a>
+          </p>
+        </section>
+
+        {/* ── ABOUT ME ── */}
+        <section
+          className="rounded-3xl overflow-hidden shadow-sm relative"
+          style={{ backgroundColor: "#ffffff" }}
+        >
+          <div className="px-8 pt-8">
+            <h2
+              className="text-2xl font-black mb-3"
+              style={{ color: "#1a1a1a", fontFamily: "var(--font-nunito)" }}
+            >
+              About Me
+            </h2>
+            <div
+              className="h-1 w-16 rounded-full mb-4"
+              style={{ backgroundColor: "#b57bee" }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+          </div>
+          <div className="px-8">
+            <TeamMemberCard
+              position="left"
+              firstName="Gabriel"
+              lastName="Gonzalez"
+              jobPosition="Student"
+              imageUrl="/avatar.svg"
+              description="Hey, I'm Gabe! In my free time I like playing soccer, watching MMA, scrolling on Tik-Tok, playing video games, and building websites (if you can't tell). I also am really interested in tech, especially startups. Furthermore, I'm also a big advocate for safe practices of AI."
+            />
+          </div>
+        </section>
+
+      </div>
     </div>
   );
 }
